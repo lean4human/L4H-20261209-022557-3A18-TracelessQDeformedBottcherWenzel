@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty matrix has squared norm zero.",
+      "clause": "matrix-norm",
+      "conclusion": "The Lean real-valued function equals the square of the Frobenius norm in the paper.",
+      "definitions": "Complex.normSq(z) is the squared complex modulus. Summing the diagonal of AA† gives the sum over the squared moduli of the entries.",
+      "dependencies": "Mathlib Matrix, Fin, Complex.normSq, and finite sums.",
+      "hypotheses": "The row and column types are Fin n. The sum is over all entries.",
+      "nonvacuity": "The matrix E₁₂ has squared norm one for n ≥ 2.",
+      "quantifiers": "For any n and any complex square matrix A of order n.",
+      "scope_and_credit": "ArXiv:2202.11520v2, §1 Notation, pp. 4–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the sums are empty. At n = 1 the trace restriction forces one matrix to vanish. Both cases make the upper bound an equality of zeros. Sharpness concerns n ≥ 2.",
+      "clause": "positive-q-bound",
+      "conclusion": "The squared Frobenius norm of AB − qBA is at most (1+q²) times the product of the two squared norms.",
+      "definitions": "The coercion q : ℂ gives the scalar action in AB − qBA. Matrix.trace is the diagonal sum.",
+      "dependencies": "Mathlib Matrix.trace, matrix multiplication, complex scalar action, and real order.",
+      "hypotheses": "The paper requires at least one trace to vanish, expressed as the inclusive disjunction.",
+      "nonvacuity": "The range includes all pairs of traceless matrices, including the n = 5, q = 2 counterexample.",
+      "quantifiers": "For every n, every real q > 0, and every pair A, B of complex n×n matrices.",
+      "scope_and_credit": "Conjecture 1 on p. 8 incorporates Eq. (7) on p. 4. Proposition 3 proves its n = 2 case, and the fixed TrureTuring theorem refutes the general bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no nonzero admissible pair for n ≤ 1.",
+      "clause": "sharpness",
+      "conclusion": "The displayed coefficient is attained. Together with the first conjunct this would make it the sharp upper bound.",
+      "definitions": "For nonzero matrices the squared norm ratio in Eq. (4) is defined. Attainment of the coefficient becomes equality after multiplying by the positive denominator.",
+      "dependencies": "The same matrix operations, squared norm, and trace as for the upper bound.",
+      "hypotheses": "Both matrices are nonzero and at least one has zero trace.",
+      "nonvacuity": "For each n ≥ 2 take A = diag(1, −q, 0, …, 0) and B = E₁₂. Then tr(B) = 0, ‖A‖²_F = 1+q², ‖B‖²_F = 1, and AB − qBA = (1+q²)B.",
+      "quantifiers": "For every n ≥ 2 and q > 0 there exist matrices A and B in that dimension.",
+      "scope_and_credit": "Proposition 1 gives the equality pair, and the first proof of Proposition 3 explicitly notes the vanishing trace of B.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59d7849195edc2c15c9678090b51e1ddb2ddb2afe4378896c35c28de724096f5",
+  "repository": "lean4human/L4H-20261209-022557-3A18-TracelessQDeformedBottcherWenzel",
+  "reviewer_operation": "site-review-l9hb9usxTepGv7B7YRO-PTgLs5jn8-AjuoN9Y-5zwAY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "For S(M) = ∑ i, ∑ j, |Mᵢⱼ|², S(M) = ‖M‖²_F by the trace definition of the Frobenius norm. The q-deformed commutator is AB − qBA by Eq. (2). Finite complex square matrices of order n and real parameters q > 0. The trace condition is the inclusive disjunction tr(A) = 0 or tr(B) = 0. The first conjunct expresses the universal inequality (7). The second expresses attainment with nonzero matrices for every n ≥ 2 and q > 0. By Eq. (4) and compactness on the product of the unit Frobenius spheres with the closed trace restriction, sharpness is equivalent to such attainment. At n = 0 the sums are empty. At n = 1 the trace restriction forces one matrix to vanish. Both cases make the upper bound an equality of zeros. Sharpness concerns n ≥ 2. This is Conjecture 1 in §3, arXiv:2202.11520v2, p. 8. The unrestricted positive-parameter optimization in Case 1-2 and the nonpositive-parameter Conjecture 2 have distinct objectives.",
+  "source_digest": "c98f221449658a3f3ce1c5a29589f41f4f03471af8a68610da2db7c1203d8464",
+  "target_id": "proposition"
+}
