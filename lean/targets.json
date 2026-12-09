@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-022557-3A18-TracelessQDeformedBottcherWenzel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Conjecture 1 asserts that, for every dimension $n$ and every real $q>0$, all complex $n\\times n$ matrices $A,B$ with $\\operatorname{tr}(A)=0$ or $\\operatorname{tr}(B)=0$ satisfy\n$$\n\\|[A,B]_q\\|_F^2\\le (1+q^2)\\|A\\|_F^2\\|B\\|_F^2.\n$$\nIt also asserts that $1+q^2$ is sharp. For each $n\\ge 2$ and $q>0$, this means that there are nonzero matrices $A,B$ satisfying the same trace condition for which equality holds. Is this sharp bound valid?",
+          "title": "Chruściński–Kimura–Ohno–Singal Conjecture 1 on the q-deformed Böttcher–Wenzel bound with at least one traceless matrix",
+          "value": "The conjecture asks whether the sharp Böttcher–Wenzel constant at q = 1 extends as 1 + q² to all positive q when one of the matrices is traceless."
+        },
+        "zh": {
+          "statement": "猜想 1 断言，对每个维数 $n$ 和每个实数 $q>0$，任意满足 $\\operatorname{tr}(A)=0$ 或 $\\operatorname{tr}(B)=0$ 的 $n\\times n$ 复矩阵 $A,B$ 都满足\n$$\n\\|[A,B]_q\\|_F^2\\le (1+q^2)\\|A\\|_F^2\\|B\\|_F^2.\n$$\n猜想还断言系数 $1+q^2$ 是最佳的。对每个 $n\\ge 2$ 和每个 $q>0$，这意味着存在满足同一迹条件的两个非零矩阵 $A,B$ 使等号成立。这个最佳界是否成立？",
+          "title": "Chruściński–Kimura–Ohno–Singal 猜想 1（至少一个矩阵无迹时的 q 变形 Böttcher–Wenzel 界）",
+          "value": "该猜想考察在至少一个矩阵无迹时，q = 1 的 Böttcher–Wenzel 最佳常数能否以 1 + q² 的形式推广到全部正实数 q。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dariusz Chruściński",
+          "Gen Kimura",
+          "Hiromichi Ohno",
+          "Tanmay Singal"
+        ],
+        "locator": "§3, Conjecture 1, p. 8. Equation (7) is on p. 4.",
+        "path": "README.md",
+        "prior_credit": "Chruściński, Kimura, Ohno and Singal posed Conjecture 1 in arXiv:2202.11520v2. Proposition 3 establishes the bound for n = 2, and the example from Proposition 1 attains the predicted coefficient with traceless B for every n ≥ 2 and q > 0. TrureTuring's frozen result exhibits a traceless pair at q = 2 and n = 5 that exceeds the proposed upper bound by 444. The proposed Lean4Human submission applies that theorem to the upper-bound clause of the full sharp-bound target.",
+        "revision": "5d6638696dbf8e0286c4257a6270c118c83d80b0",
+        "sha256": "c98f221449658a3f3ce1c5a29589f41f4f03471af8a68610da2db7c1203d8464"
+      },
+      "state": "preparing",
+      "target_digest": "bac6ebdb92f1fdcfba4357ad02f40981ca486c2ca7312bbc1a16a8d83aaef332"
+    }
+  }
 }
