@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the squared Frobenius norm is $\\|A\\|_F^2=\\sum_{i=1}^{n}\\sum_{j=1}^{n}|a_{ij}|^2$",
+      "id": "matrix-norm",
+      "lean_fragment": "def QDeformedCommutator.frobeniusSq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  ∑ i, ∑ j, Complex.normSq (A i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 1 asserts that, for every dimension $n$ and every real $q>0$, all complex $n\\times n$ matrices $A,B$ with $\\operatorname{tr}(A)=0$ or $\\operatorname{tr}(B)=0$ satisfy",
+      "id": "positive-q-bound",
+      "lean_fragment": "(∀ (n : ℕ) (q : ℝ), 0 < q → ∀ A B : Matrix (Fin n) (Fin n) ℂ,\n    (Matrix.trace A = 0 ∨ Matrix.trace B = 0) →\n      QDeformedCommutator.frobeniusSq (A * B - (q : ℂ) • (B * A)) ≤\n        (1 + q ^ 2) * QDeformedCommutator.frobeniusSq A * QDeformedCommutator.frobeniusSq B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It also asserts that $1+q^2$ is sharp. For each $n\\ge 2$ and $q>0$, this means that there are nonzero matrices $A,B$ satisfying the same trace condition for which equality holds.",
+      "id": "sharpness",
+      "lean_fragment": "(∀ (n : ℕ), 2 ≤ n → ∀ (q : ℝ), 0 < q → ∃ A B : Matrix (Fin n) (Fin n) ℂ,\n    A ≠ 0 ∧ B ≠ 0 ∧ (Matrix.trace A = 0 ∨ Matrix.trace B = 0) ∧\n      QDeformedCommutator.frobeniusSq (A * B - (q : ℂ) • (B * A)) =\n        (1 + q ^ 2) * QDeformedCommutator.frobeniusSq A * QDeformedCommutator.frobeniusSq B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d6638696dbf8e0286c4257a6270c118c83d80b0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target combines the bound over all admissible pairs with equality attainment in every dimension where nonzero admissible pairs exist.",
+      "credit": "Dariusz Chruściński, Gen Kimura, Hiromichi Ohno, and Tanmay Singal posed Conjecture 1 in 2022. Proposition 3 proves the two-dimensional case, and Proposition 1 gives an equality pair with traceless B that extends by zero blocks. TrureTuring independently formalized a five-dimensional counterexample at q = 2.",
+      "motivation": "Conjecture 1 asks whether the classical Böttcher–Wenzel bound extends to positive real q under the condition that at least one factor has trace zero.",
+      "statement": "Conjecture 1 asserts that, for every dimension $n$ and every real $q>0$, all complex $n\\times n$ matrices $A,B$ with $\\operatorname{tr}(A)=0$ or $\\operatorname{tr}(B)=0$ satisfy\n$$\n\\|[A,B]_q\\|_F^2\\le (1+q^2)\\|A\\|_F^2\\|B\\|_F^2.\n$$\nIt also asserts that $1+q^2$ is sharp. For each $n\\ge 2$ and $q>0$, this means that there are nonzero matrices $A,B$ satisfying the same trace condition for which equality holds. Is this sharp bound valid?",
+      "title": "Chruściński–Kimura–Ohno–Singal Conjecture 1 on the q-deformed Böttcher–Wenzel bound with at least one traceless matrix"
+    },
+    "zh": {
+      "contribution": "Lean 题面同时保留对所有合条件矩阵对的上界，以及在存在合条件非零矩阵对的每个维数取等的要求。",
+      "credit": "Dariusz Chruściński、Gen Kimura、Hiromichi Ohno 和 Tanmay Singal 于 2022 年提出猜想 1。命题 3 证明二维情形，命题 1 的等号例中 B 无迹，可补零扩展。TrureTuring 形式化了 q = 2 时的五维反例。",
+      "motivation": "猜想 1 问经典 Böttcher–Wenzel 界在至少一个矩阵无迹时能否推广到全部正实数 q。",
+      "statement": "猜想 1 断言，对每个维数 $n$ 和每个实数 $q>0$，任意满足 $\\operatorname{tr}(A)=0$ 或 $\\operatorname{tr}(B)=0$ 的 $n\\times n$ 复矩阵 $A,B$ 都满足\n$$\n\\|[A,B]_q\\|_F^2\\le (1+q^2)\\|A\\|_F^2\\|B\\|_F^2.\n$$\n猜想还断言系数 $1+q^2$ 是最佳的。对每个 $n\\ge 2$ 和每个 $q>0$，这意味着存在满足同一迹条件的两个非零矩阵 $A,B$ 使等号成立。这个最佳界是否成立？",
+      "title": "Chruściński–Kimura–Ohno–Singal 猜想 1（至少一个矩阵无迹时的 q 变形 Böttcher–Wenzel 界）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-022557-3A18-TracelessQDeformedBottcherWenzel",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the sums are empty. At n = 1 the trace restriction forces one matrix to vanish. Both cases make the upper bound an equality of zeros. Sharpness concerns n ≥ 2.",
+    "correspondence": {
+      "conclusion": "S(AB − qBA) ≤ (1+q²)S(A)S(B), with a nonzero admissible pair attaining equality for each n ≥ 2 and q > 0.",
+      "correspondence": "The first conjunct expresses the universal inequality (7). The second expresses attainment with nonzero matrices for every n ≥ 2 and q > 0. By Eq. (4) and compactness on the product of the unit Frobenius spheres with the closed trace restriction, sharpness is equivalent to such attainment.",
+      "definitions": "For S(M) = ∑ i, ∑ j, |Mᵢⱼ|², S(M) = ‖M‖²_F by the trace definition of the Frobenius norm. The q-deformed commutator is AB − qBA by Eq. (2).",
+      "hypotheses": "Finite complex square matrices of order n and real parameters q > 0. The trace condition is the inclusive disjunction tr(A) = 0 or tr(B) = 0.",
+      "reviewer": "site-review-l9hb9usxTepGv7B7YRO-PTgLs5jn8-AjuoN9Y-5zwAY",
+      "scope": "This is Conjecture 1 in §3, arXiv:2202.11520v2, p. 8. The unrestricted positive-parameter optimization in Case 1-2 and the nonpositive-parameter Conjecture 2 have distinct objectives.",
+      "source_statement": "Conjecture 1, §3, p. 8, of arXiv:2202.11520v2 states that Eq. (7) holds and is sharp if q > 0 and A or B is traceless. The exact HTML anchor is https://arxiv.org/html/2202.11520v2#ThmConj1."
+    },
+    "dependencies": "Lean 4.35.0 and the frozen Mathlib modules for complex numbers and matrix traces.",
+    "domains": "Finite complex square matrices of order n and real parameters q > 0. The trace condition is the inclusive disjunction tr(A) = 0 or tr(B) = 0.",
+    "nonvacuity": "For each n ≥ 2 take A = diag(1, −q, 0, …, 0) and B = E₁₂. Then tr(B) = 0, ‖A‖²_F = 1+q², ‖B‖²_F = 1, and AB − qBA = (1+q²)B.",
+    "preparer": "site-publication-5d6638696dbf8e0286c4257a6270c118c83d80b0",
+    "reviewer": "site-review-l9hb9usxTepGv7B7YRO-PTgLs5jn8-AjuoN9Y-5zwAY",
+    "source_sha256": "c98f221449658a3f3ce1c5a29589f41f4f03471af8a68610da2db7c1203d8464",
+    "target_digest": "bac6ebdb92f1fdcfba4357ad02f40981ca486c2ca7312bbc1a16a8d83aaef332"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dariusz Chruściński",
+      "Gen Kimura",
+      "Hiromichi Ohno",
+      "Tanmay Singal"
+    ],
+    "locator": "§3, Conjecture 1, p. 8. Equation (7) is on p. 4.",
+    "path": "README.md",
+    "prior_credit": "Chruściński, Kimura, Ohno and Singal posed Conjecture 1 in arXiv:2202.11520v2. Proposition 3 establishes the bound for n = 2, and the example from Proposition 1 attains the predicted coefficient with traceless B for every n ≥ 2 and q > 0. TrureTuring's frozen result exhibits a traceless pair at q = 2 and n = 5 that exceeds the proposed upper bound by 444. The proposed Lean4Human submission applies that theorem to the upper-bound clause of the full sharp-bound target.",
+    "revision": "5d6638696dbf8e0286c4257a6270c118c83d80b0",
+    "sha256": "c98f221449658a3f3ce1c5a29589f41f4f03471af8a68610da2db7c1203d8464"
+  },
+  "source_digest": "c98f221449658a3f3ce1c5a29589f41f4f03471af8a68610da2db7c1203d8464",
+  "sources": {
+    "README.md": {
+      "sha256": "c98f221449658a3f3ce1c5a29589f41f4f03471af8a68610da2db7c1203d8464"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Trace\n\nopen scoped BigOperators\n\n/-- The squared Frobenius norm of a complex square matrix. -/\ndef QDeformedCommutator.frobeniusSq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  ∑ i, ∑ j, Complex.normSq (A i j)\n\n/-- Conjecture 1 of arXiv:2202.11520v2, including sharpness in dimensions at least two. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (n : ℕ) (q : ℝ), 0 < q → ∀ A B : Matrix (Fin n) (Fin n) ℂ,\n    (Matrix.trace A = 0 ∨ Matrix.trace B = 0) →\n      QDeformedCommutator.frobeniusSq (A * B - (q : ℂ) • (B * A)) ≤\n        (1 + q ^ 2) * QDeformedCommutator.frobeniusSq A * QDeformedCommutator.frobeniusSq B) ∧\n  (∀ (n : ℕ), 2 ≤ n → ∀ (q : ℝ), 0 < q → ∃ A B : Matrix (Fin n) (Fin n) ℂ,\n    A ≠ 0 ∧ B ≠ 0 ∧ (Matrix.trace A = 0 ∨ Matrix.trace B = 0) ∧\n      QDeformedCommutator.frobeniusSq (A * B - (q : ℂ) • (B * A)) =\n        (1 + q ^ 2) * QDeformedCommutator.frobeniusSq A * QDeformedCommutator.frobeniusSq B)\n",
+    "state": "preparing",
+    "target_digest": "bac6ebdb92f1fdcfba4357ad02f40981ca486c2ca7312bbc1a16a8d83aaef332"
+  },
+  "target_id": "proposition"
+}
